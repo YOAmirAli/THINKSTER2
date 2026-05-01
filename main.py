@@ -1,14 +1,10 @@
 import tkinter as tk
 from tkinter import messagebox
 from datetime import datetime
-
-# ---------------- FUNCTIONS ---------------- #
-
 def generate_receipt():
     name = entry_name.get()
     contact = entry_contact.get()
     item = entry_item.get()
-    
     try:
         price = float(entry_price.get())
         quantity = int(entry_quantity.get())
@@ -30,7 +26,7 @@ def generate_receipt():
         messagebox.showerror("Error", "Discount cannot be negative!")
         return
 
-    # ---- AI RULE (IMPORTANT FOR LAB) ----
+    # AI RULE 
     if quantity >= 5:
         discount += 5   # auto 5% extra discount
 
@@ -54,16 +50,11 @@ def generate_receipt():
     Subtotal: Rs. {subtotal:.2f}
     Discount: {discount:.2f}%
     Discount Amount: Rs. {discount_amount:.2f}
-    
     TOTAL: Rs. {total:.2f}
-    
-    Thank You! ☕
-    """
+    Thank You
 
     text_receipt.delete("1.0", tk.END)
     text_receipt.insert(tk.END, receipt)
-
-
 def clear_fields():
     entry_name.delete(0, tk.END)
     entry_contact.delete(0, tk.END)
@@ -72,14 +63,10 @@ def clear_fields():
     entry_quantity.delete(0, tk.END)
     entry_discount.delete(0, tk.END)
     text_receipt.delete("1.0", tk.END)
-
-
 def exit_app():
     if messagebox.askyesno("Exit", "Are you sure?"):
         root.destroy()
-
-
-# ---------------- GUI ---------------- #
+        #GUI
 
 root = tk.Tk()
 root.title("Cafe Billing System")
@@ -101,11 +88,9 @@ entry_item.pack()
 tk.Label(root, text="Price").pack()
 entry_price = tk.Entry(root)
 entry_price.pack()
-
 tk.Label(root, text="Quantity").pack()
 entry_quantity = tk.Entry(root)
 entry_quantity.pack()
-
 tk.Label(root, text="Discount (%)").pack()
 entry_discount = tk.Entry(root)
 entry_discount.pack()
